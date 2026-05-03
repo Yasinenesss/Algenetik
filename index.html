@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algenetik | Akıllı Alg Sistemleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-yellow: #ffcc00;
+            --dark-header: #1a1a1a;
+            --accent-blue: #007bff;
+            --soft-white: #f4f4f4;
+            --pure-white: #ffffff;
+            --text-dark: #333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-dark); 
+            background-color: var(--pure-white);
+            overflow-x: hidden;
+        }
+
+        /* MİKROK ANİMASYONU - KARIŞIK VE YOĞUN */
+        .microscope-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-alga {
+            position: absolute;
+            font-size: 45px;
+            opacity: 0;
+        }
+
+        .green-alga { color: rgba(46, 125, 50, 0.45); }
+        .blue-alga { color: rgba(0, 123, 255, 0.45); }
+
+        /* KARIŞIK HAREKET ANİMASYONLARI */
+        @keyframes driftRight {
+            0% { transform: translate(-100px, 0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(110vw, 50px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes driftLeft {
+            0% { transform: translate(110vw, 100px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(-100px, -50px) rotate(-360deg); opacity: 0; }
+        }
+
+        @keyframes driftDiagonal {
+            0% { transform: translate(-50px, -50px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(100vw, 100vh) rotate(180deg); opacity: 0; }
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: var(--primary-yellow);
+            height: 85px; display: flex; justify-content: space-between; align-items: center;
+            padding: 0 10%; position: fixed; top: 0; width: 100%; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-weight: 900; font-size: 30px; text-transform: uppercase; color: #000; }
+        .nav-right { display: flex; align-items: center; }
+        .menu-items a { text-decoration: none; color: #000; margin-left: 25px; font-weight: 800; font-size: 14px; text-transform: uppercase; }
+
+        .social-nav { margin-left: 30px; display: flex; gap: 15px; border-left: 2px solid rgba(0,0,0,0.1); padding-left: 20px; }
+        .social-nav a { color: #000; font-size: 20px; transition: 0.3s; }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative; z-index: 1; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 0 10%; color: #fff;
+        }
+
+        .hero h1 { font-size: 60px; font-weight: 900; line-height: 1.1; margin-bottom: 25px; text-transform: uppercase; }
+        .hero p { font-size: 26px; max-width: 700px; margin-bottom: 45px; border-left: 8px solid var(--primary-yellow); padding-left: 25px; color: #ddd; }
+
+        .btn-action { 
+            background-color: var(--primary-yellow); color: #000; padding: 25px 55px; 
+            text-decoration: none; font-weight: 900; font-size: 20px;
+            transition: 0.4s; text-transform: uppercase; display: inline-block; 
+        }
+
+        /* SOLUTIONS KISMI */
+        .solutions { position: relative; z-index: 1; padding: 120px 10%; background-color: rgba(244, 244, 244, 0.4); text-align: center; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .card { background: var(--pure-white); padding: 60px 40px; border-radius: 8px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+        /* TEKNOLOJİ KISMI */
+        .tech-section { position: relative; z-index: 1; padding: 100px 10%; background-color: #fff; }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        .tech-item { overflow: hidden; border-radius: 8px; }
+        .tech-img { width: 100%; height: 220px; object-fit: cover; margin-bottom: 20px; border-bottom: 4px solid var(--primary-yellow); filter: grayscale(100%); transition: 0.5s; }
+        .tech-item:hover .tech-img { filter: grayscale(0%); }
+        .tech-item h4 { color: var(--primary-yellow); font-size: 22px; font-weight: 800; margin-bottom: 15px; text-transform: uppercase; }
+
+        /* CONTACT SECTION */
+        .contact { position: relative; z-index: 1; padding: 100px 10%; background-color: var(--dark-header); color: #fff; }
+        .contact-container { max-width: 850px; margin: 0 auto; }
+        .form-group input, .form-group textarea { width: 100%; padding: 20px; background: #222; border: 1px solid #333; color: #fff; font-size: 17px; margin-bottom: 20px; }
+        .btn-send { background-color: var(--primary-yellow); color: #000; width: 100%; padding: 25px; font-weight: 900; border: none; cursor: pointer; text-transform: uppercase; }
+
+        .whatsapp-float {
+            position: fixed; width: 70px; height: 70px; bottom: 45px; right: 45px;
+            background-color: #25d366; color: #FFF; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 40px;
+            text-decoration: none; z-index: 1000;
+        }
+
+        footer { background:#000; color:#555; padding: 50px; text-align:center; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- ÇOK YÖNLÜ CANLI ALG AKIŞI -->
+    <div class="microscope-overlay">
+        <!-- Soldan Sağa Süzülenler -->
+        <div class="floating-alga green-alga" style="top: 20%; animation: driftRight 25s infinite linear;"><i class="fas fa-microbe"></i></div>
+        <div class="floating-alga blue-alga" style="top: 60%; animation: driftRight 30s infinite linear; animation-delay: 5s;"><i class="fas fa-bacteria"></i></div>
+        
+        <!-- Sağdan Sola Süzülenler -->
+        <div class="floating-alga green-alga" style="top: 40%; animation: driftLeft 28s infinite linear;"><i class="fas fa-vial-virus"></i></div>
+        <div class="floating-alga blue-alga" style="top: 80%; animation: driftLeft 35s infinite linear; animation-delay: 2s;"><i class="fas fa-microbe"></i></div>
+        
+        <!-- Çapraz Süzülenler -->
+        <div class="floating-alga green-alga" style="top: 10%; left: 5%; animation: driftDiagonal 40s infinite linear;"><i class="fas fa-bacteria"></i></div>
+        <div class="floating-alga blue-alga" style="top: 30%; left: 10%; animation: driftDiagonal 45s infinite linear; animation-delay: 10s;"><i class="fas fa-vial-virus"></i></div>
+        
+        <!-- Ekstra Rastgelelik -->
+        <div class="floating-alga green-alga" style="top: 70%; left: 20%; animation: driftRight 22s infinite linear; animation-delay: 15s;"><i class="fas fa-microbe"></i></div>
+        <div class="floating-alga blue-alga" style="top: 15%; left: 80%; animation: driftLeft 40s infinite linear; animation-delay: 8s;"><i class="fas fa-bacteria"></i></div>
+    </div>
+
+    <nav>
+        <div class="logo">ALGENETİK</div>
+        <div class="nav-right">
+            <div class="menu-items">
+                <a href="#home">Ana Sayfa</a>
+                <a href="#solutions">Ürünler</a>
+                <a href="#tech">Teknoloji</a>
+                <a href="#contact">İletişim</a>
+            </div>
+            <div class="social-nav">
+                <a href="https://wa.me/905510503606" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/algenetik" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@algenetik" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>ALGENETİK: AKILLI ALG SİSTEMLERİ</h1>
+        <p>Geleceğin sürdürülebilir gıdasını otonom algoritmalar ve yüksek verimli PBR sistemleri ile İzmir'den dünyaya taşıyoruz.</p>
+        <a href="#solutions" class="btn-action">ÜRÜNLERİMİZİ KEŞFEDİN &darr;</a>
+    </section>
+
+    <section class="solutions" id="solutions">
+        <h2 style="font-size: 45px; font-weight: 900; text-transform: uppercase; margin-bottom: 50px;">Piyasadaki Gücümüz</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fas fa-droplet" style="font-size: 65px; color: var(--accent-blue);"></i>
+                <h3>Fikosiyanin</h3>
+                <p>%99 saflıkta, otonom sistemlerden elde edilen yüksek kaliteli Mavi Altın ekstraktı.</p>
+                <a href="fikosiyanin.html" style="display:inline-block; margin-top:20px; color:#000; font-weight:900; text-decoration:none;">İNCELE &rarr;</a>
+            </div>
+            <div class="card">
+                <i class="fas fa-capsules" style="font-size: 65px; color: #2e7d32;"></i>
+                <h3>Mikro Alg Takviyesi</h3>
+                <p>Uzay teknolojisi ile geliştirilen, yüksek safiyette ve enerji veren doğal protein kaynağı.</p>
+                <a href="tablet.html" style="display:inline-block; margin-top:20px; color:#000; font-weight:800; text-decoration:none;">İNCELE &rarr;</a>
+            </div>
+            <div class="card">
+                <i class="fas fa-cookie-bite" style="font-size: 65px; color: #4e342e;"></i>
+                <h3>Alg Protein Bar</h3>
+                <p>Zengin çikolata dokusu ve fikosiyanin takviyesiyle birleşen sağlıklı atıştırmalık.</p>
+                <a href="proteinbar.html" style="display:inline-block; margin-top:20px; color:#000; font-weight:800; text-decoration:none;">İNCELE &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section" id="tech">
+        <div class="tech-grid">
+            <div class="tech-item">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format" class="tech-img">
+                <h4>DERİN TEKNOLOJİ</h4>
+                <p>Biyolojiyi Python tabanlı yazılım ile birleştiriyoruz. Üretimde insan hatasını minimize ediyoruz.</p>
+            </div>
+            <div class="tech-item">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?q=80&w=600&auto=format" class="tech-img">
+                <h4>VERİMLİLİK</h4>
+                <p>7 cm çapındaki boru hatlarımızla metrekare başına alınan verimi dünya standartlarına taşıyoruz.</p>
+            </div>
+            <div class="tech-item">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=600&auto=format" class="tech-img">
+                <h4>SÜRDÜRÜLEBİLİRLİK</h4>
+                <p>Minimum su ve enerji tüketimiyle geleceğin gıda ihtiyacını bugünden çözüyoruz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 style="text-align: center; margin-bottom: 50px; text-transform: uppercase; font-size: 35px;">BİZE ULAŞIN</h2>
+            <form>
+                <div class="form-group"><input type="text" placeholder="Adınız ve Soyadınız"></div>
+                <div class="form-group"><input type="email" placeholder="E-posta Adresiniz"></div>
+                <div class="form-group"><textarea rows="6" placeholder="Mesajınız..."></textarea></div>
+                <button type="button" class="btn-send">MESAJI GÖNDER</button>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://wa.me/905510503606" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <footer>
+        <p>&copy; 2026 Algenetik Biyoteknoloji | Yasin Enes Özcan. Alglerin Gücü, Yazılımın Zekası.</p>
+    </footer>
+
+</body>
+</html>
