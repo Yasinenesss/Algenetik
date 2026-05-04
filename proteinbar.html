@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protein Bar | Algenetik Biyoteknoloji</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-yellow: #ffcc00;
+            --deep-dark: #050505;
+            --electric-blue: #007bff;
+            --tech-silver: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --choco-brown: #3d1c02;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--deep-dark); color: #fff; line-height: 1.7; overflow-x: hidden; }
+
+        /* ARKA PLAN ANIMASYONU: UZAY VE MİROALG SİNERJİSİ */
+        .cosmic-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.2; pointer-events: none; }
+        .particle { position: absolute; border-radius: 50%; background: var(--electric-blue); animation: float 15s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -30px); } }
+
+        /* NAVBAR: PREMİUM ENTEGRASYON */
+        nav { 
+            background: rgba(255, 204, 0, 0.96); 
+            padding: 20px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+        }
+        .logo { font-weight: 950; font-size: 34px; color: #000; letter-spacing: -2px; }
+        .nav-links { display: flex; gap: 30px; }
+        .back-btn { text-decoration: none; color: #000; font-weight: 900; text-transform: uppercase; border: 2.5px solid #000; padding: 12px 28px; border-radius: 4px; transition: 0.4s; font-size: 14px; }
+        .back-btn:hover { background: #000; color: var(--primary-yellow); transform: scale(1.05); }
+
+        /* HERO SECTION: ÜRÜNÜN KALBİ */
+        .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; padding: 180px 8% 100px 8%; background: radial-gradient(circle at 10% 50%, #001a33 0%, #050505 100%); }
+        .hero-image { position: relative; }
+        .hero-image img { width: 110%; border-radius: 10px; box-shadow: 0 0 150px rgba(0, 123, 255, 0.25); animation: pulse 4s infinite ease-in-out; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        
+        .hero-text h1 { font-size: 82px; font-weight: 950; line-height: 0.9; margin-bottom: 35px; background: linear-gradient(to bottom, #fff 50%, var(--electric-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { font-size: 24px; color: var(--tech-silver); margin-bottom: 45px; border-left: 6px solid var(--primary-yellow); padding-left: 30px; font-weight: 300; }
+        .badge { background: var(--choco-brown); color: var(--primary-yellow); padding: 10px 25px; border-radius: 50px; font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; display: inline-block; margin-bottom: 20px; border: 1px solid var(--primary-yellow); }
+
+        /* TEKNİK ÖZELLİKLER GRID */
+        .section-title { font-size: 60px; font-weight: 950; text-align: center; margin-bottom: 100px; color: var(--primary-yellow); text-transform: uppercase; letter-spacing: 4px; }
+        .features { padding: 120px 8%; background: #080808; position: relative; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; }
+        .f-card { background: var(--glass-bg); padding: 60px 40px; border: 1px solid rgba(255,255,255,0.05); border-radius: 15px; transition: 0.5s; position: relative; overflow: hidden; }
+        .f-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--electric-blue); transform: scaleY(0); transition: 0.5s; }
+        .f-card:hover { transform: translateY(-20px); border-color: var(--electric-blue); background: rgba(0, 123, 255, 0.03); }
+        .f-card:hover::before { transform: scaleY(1); }
+        .f-card i { font-size: 50px; color: var(--electric-blue); margin-bottom: 35px; display: block; }
+        .f-card h3 { font-size: 28px; margin-bottom: 25px; color: #fff; text-transform: uppercase; }
+        .f-card p { color: #888; font-size: 17px; line-height: 1.8; }
+
+        /* BİYOTEKNOLOJİK SİNERJİ: HURMA & ÇİKOLATA & ALG */
+        .synergy { padding: 150px 8%; display: grid; grid-template-columns: 1.2fr 1fr; gap: 120px; align-items: center; background: #050505; }
+        .syn-content h2 { font-size: 55px; margin-bottom: 40px; color: var(--primary-yellow); line-height: 1; }
+        .syn-content p { color: #ccc; font-size: 20px; margin-bottom: 35px; font-weight: 400; }
+        .syn-list { list-style: none; }
+        .syn-list li { margin-bottom: 25px; font-size: 19px; display: flex; align-items: center; gap: 20px; }
+        .syn-list li i { color: var(--primary-yellow); font-size: 24px; }
+
+        /* ANALİZ MERKEZİ: VERİSEL ÜSTÜNLÜK */
+        .data-center { padding: 100px 8%; background: #0a0a0a; border-radius: 30px; margin: 0 8% 100px 8%; border: 1px solid rgba(0, 123, 255, 0.2); }
+        .data-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 30px; }
+        .data-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        .data-item { text-align: center; }
+        .data-value { font-size: 55px; font-weight: 950; color: var(--electric-blue); display: block; margin-bottom: 10px; }
+        .data-label { font-size: 14px; text-transform: uppercase; color: #555; letter-spacing: 3px; font-weight: 800; }
+
+        /* ÜRETİM VİZYONU: İZMİR/MENDERES */
+        .location-callout { padding: 150px 8%; text-align: center; background: linear-gradient(180deg, #050505 0%, #000 100%); }
+        .location-callout h2 { font-size: 45px; margin-bottom: 40px; }
+        .vision-text { max-width: 1000px; margin: 0 auto; font-size: 24px; color: #777; font-style: italic; line-height: 2; }
+
+        /* FOOTER: EKOSİSTEMİN SONU */
+        footer { padding: 120px 8% 60px 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); background: #000; }
+        .footer-logo { font-size: 45px; font-weight: 950; color: #fff; margin-bottom: 25px; letter-spacing: 5px; }
+        .footer-tag { color: var(--primary-yellow); font-weight: 800; text-transform: uppercase; letter-spacing: 10px; margin-bottom: 50px; display: block; }
+        .copyright { color: #222; font-size: 13px; font-weight: 900; margin-top: 80px; text-transform: uppercase; }
+
+        /* MOBİL UYUM */
+        @media (max-width: 1200px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 220px; }
+            .hero-text h1 { font-size: 60px; }
+            .hero-text p { border-left: none; padding-left: 0; }
+            .features-grid { grid-template-columns: 1fr; }
+            .synergy { grid-template-columns: 1fr; text-align: center; }
+            .data-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cosmic-bg" id="particles"></div>
+
+    <nav>
+        <div class="logo">ALGENETİK</div>
+        <div class="nav-links">
+            <a href="index.html" class="back-btn">LABORATUVAR</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">Otonom Hasat Serisi v1.0</span>
+            <h1>Mavi Enerji:<br>Algenetik Bar</h1>
+            <p>İzmir/Menderes tesislerimizde, Python tabanlı otonom fotobiyoreaktörlerde (PBR) yetiştirilen saf Spirulina'nın; premium bitter çikolata ve doğal hurma ile biyoteknolojik sentezi.</p>
+            <div style="display: flex; gap: 20px; justify-content: flex-start;">
+                <div style="background: var(--electric-blue); padding: 15px 30px; border-radius: 5px; font-weight: 950; font-size: 12px; letter-spacing: 2px;">HI-PROTEIN 15G</div>
+                <div style="border: 2px solid var(--primary-yellow); padding: 15px 30px; border-radius: 5px; font-weight: 950; font-size: 12px; letter-spacing: 2px; color: var(--primary-yellow);">%100 DOĞAL</div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="protein_bar.png" alt="Algenetik Hi-Protein Bar Çikolata ve Hurmalı">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Teknolojik Gastronomi</h2>
+        <div class="features-grid">
+            <div class="f-card">
+                <i class="fas fa-atom"></i>
+                <h3>Moleküler Yakıt</h3>
+                <p>Hurmanın doğal glisemik indeksi, Spirulina'nın yüksek protein yapısıyla birleşerek kana karışma hızını optimize eder. Bu, antrenman sırasında sönmeyen bir enerji grafiği sunar.</p>
+            </div>
+            <div class="f-card">
+                <i class="fas fa-brain"></i>
+                <h3>Nöro-Odak Formülü</h3>
+                <p>Premium bitter çikolatadaki polifenoller, fikosiyanin pigmentinin anti-enflamatuar gücüyle birleşerek beyin-kan bariyerini destekler ve bilişsel performansı zirveye taşır.</p>
+            </div>
+            <div class="f-card">
+                <i class="fas fa-dna"></i>
+                <h3>Hücresel Onarım</h3>
+                <p>Kuru ağırlığının %70'i protein olan otonom alglerimiz, hurmadaki lifli yapıyla birleşerek sindirim sistemini yormadan kas liflerini amino asit bombardımanına tutar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="synergy">
+        <div class="syn-content">
+            <h2>Neden Algenetik Bar?</h2>
+            <p>Piyasadaki çoğu protein bar, kimyasal tatlandırıcılar ve düşük kaliteli peynir altı suyu proteinleri ile doludur. Biz, doğanın en eski ve en güçlü protein kaynağını (Mikroalgler) modern otonom sistemlerle İzmir'de evrimleştirdik.</p>
+            <ul class="syn-list">
+                <li><i class="fas fa-check-double"></i> <span><strong>Sıfır Rafine Şeker:</strong> Tüm tatlılık, otonom hasat edilmiş saf hurmadan gelir.</span></li>
+                <li><i class="fas fa-check-double"></i> <span><strong>Bitkisel Üstünlük:</strong> Hayvansal proteinlere göre %300 daha sürdürülebilir üretim.</span></li>
+                <li><i class="fas fa-check-double"></i> <span><strong>Ağır Metal Garantisi:</strong> Kapalı PBR hatları sayesinde sıfır dış kontaminasyon.</span></li>
+                <li><i class="fas fa-check-double"></i> <span><strong>Şelasyon Etkisi:</strong> Algenetik Spirulina, vücuttaki ağır metalleri bağlayarak detoks yapar.</span></li>
+            </ul>
+        </div>
+        <div style="background: var(--glass-bg); padding: 60px; border-radius: 20px; border: 1px solid var(--primary-yellow);">
+            <h3 style="color: var(--primary-yellow); margin-bottom: 40px; text-transform: uppercase; letter-spacing: 5px;">Ürün Analiz Raporu</h3>
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px;">
+                    <span style="color: var(--electric-blue); font-weight: 800; font-size: 14px;">PROTEİN SAFLIĞI</span>
+                    <span style="font-weight: 900;">15g (Biyoyararlı)</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px;">
+                    <span style="color: var(--electric-blue); font-weight: 800; font-size: 14px;">KARBONHİDRAT</span>
+                    <span style="font-weight: 900;">Saf Hurma Özü</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px;">
+                    <span style="color: var(--electric-blue); font-weight: 800; font-size: 14px;">ANTİOKSİDAN</span>
+                    <span style="font-weight: 900;">Ultra-Yüksek</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px;">
+                    <span style="color: var(--electric-blue); font-weight: 800; font-size: 14px;">LOKASYON</span>
+                    <span style="font-weight: 900;">Menderes / İZMİR</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="data-center">
+        <div class="data-header">
+            <div>
+                <h2 style="font-size: 35px; color: #fff;">Performans Verileri</h2>
+                <p style="color: #444; font-weight: 800;">ALGENETİK PURE-STREAM SİMÜLASYON SONUÇLARI</p>
+            </div>
+            <div style="color: var(--primary-yellow); font-size: 12px; font-weight: 900;">CANLI VERİ: 2026 HASAT DÖNEMİ</div>
+        </div>
+        <div class="data-grid">
+            <div class="data-item">
+                <span class="data-value">%92</span>
+                <span class="data-label">EMİLİM ORANI</span>
+            </div>
+            <div class="data-item">
+                <span class="data-value">0.0g</span>
+                <span class="data-label">KATKI MADDESİ</span>
+            </div>
+            <div class="data-item">
+                <span class="data-value">4.2</span>
+                <span class="data-label">SAFLIK ENDEKSİ</span>
+            </div>
+            <div class="data-item">
+                <span class="data-value">12s</span>
+                <span class="data-label">HASAT DÖNGÜSÜ</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-callout">
+        <h2>Gelecek İzmir'de Yetişiyor</h2>
+        <p class="vision-text">
+            "Algenetik Protein Bar, sadece bir atıştırmalık değil; İzmir'in bereketli toprakları ile otonom teknolojinin buluştuğu noktadır. Her bir ısırıkta, milyarlarca yıllık alg hafızasını ve 2026'nın yazılım gücünü hissedeceksiniz. Biz sadece besin üretmiyoruz, insan biyolojisini otonom geleceğe hazırlıyoruz."
+        </p>
+    </section>
+
+    <footer>
+        <div class="footer-logo">ALGENETİK</div>
+        <span class="footer-tag">AUTONOMOUS BIOTECH</span>
+        <div style="max-width: 600px; margin: 0 auto; color: #444; line-height: 1.6;">
+            Bu ürün Algenetik Biyoteknoloji laboratuvarlarında (İzmir/Menderes) geliştirilmiştir. Python tabanlı PBR sistemleri ile her hücrenin büyümesi optimize edilmiştir.
+        </div>
+        <p class="copyright">© 2026 Yasin Enes Özcan. BİYO-YAZILIMIN GÜCÜ.</p>
+    </footer>
+
+    <script>
+        // Arka plan parçacık sistemi
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 3 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.opacity = Math.random();
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
